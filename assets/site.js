@@ -126,6 +126,40 @@
     d.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
   }
 
+  /* ---------- Store pictures: a small picture shows itself in the big frame ---------- */
+  $$('[data-shots]').forEach(box => {
+    const main = $('.shot-main', box), pic = $('img', main), thumbs = $$('.shot-thumb', box);
+    const show = (t, focus) => {
+      const i = thumbs.indexOf(t);
+      if (i < 0) return;
+      thumbs.forEach(o => o.setAttribute('aria-pressed', String(o === t)));
+      main.href = t.href;
+      main.dataset.caption = t.dataset.caption;
+      main.classList.add('swap');
+      const next = new Image();
+      next.onload = next.onerror = () => { pic.src = t.href; pic.alt = t.dataset.title + ': ' + t.dataset.text; main.classList.remove('swap'); };
+      next.src = t.href;
+      $('.shot-title', box).textContent = t.dataset.title;
+      $('.shot-where', box).textContent = t.dataset.where;
+      $('.shot-sum', box).textContent = t.dataset.text;
+      $('.shot-count', box).textContent = (i + 1) + ' / ' + thumbs.length;
+      if (focus) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+    };
+    box.addEventListener('click', e => {
+      const t = e.target.closest('.shot-thumb');
+      if (!t || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      show(t);
+    });
+    box.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const now = thumbs.findIndex(o => o.getAttribute('aria-pressed') === 'true');
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      show(thumbs[(now + step + thumbs.length) % thumbs.length], true);
+      e.preventDefault();
+    });
+  });
+
   /* ---------- Compare slider ---------- */
   $$('.compare').forEach(c => {
     const input = $('input', c);
