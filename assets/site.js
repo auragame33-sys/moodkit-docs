@@ -351,7 +351,7 @@
       const which = view === 'best' ? m.place : view;
       pic.src = ROOT + (which === 'inside' ? m.lab : m.open);
       basePic.src = ROOT + (which === 'inside' ? m.labBase : m.openBase);
-      pic.alt = m.name + (which === 'inside' ? ' in the Mood Lab corridor' : ' on an open level');
+      pic.alt = m.name + (which === 'inside' ? ' in the ward wing corridor, demo level included' : ' in the hospital yard, demo level included');
       views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === which)));
       $('h3', v).textContent = m.name;
       $('.sm', v).textContent = m.summary;
@@ -439,7 +439,7 @@
       btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
       const next = imgs[1 - front];
       const done = () => { next.classList.add('on'); imgs[front].classList.remove('on'); front = 1 - front; };
-      next.src = ROOT + w.img; next.alt = w.label + ' on Moonlit Exposure, in the Mood Lab courtyard';
+      next.src = ROOT + w.img; next.alt = w.label + ' on Moonlit Exposure, in the hospital yard, demo level included';
       (next.decode ? next.decode() : Promise.resolve()).then(done, done);
       title.textContent = w.label; text.textContent = w.summary;
       bars.forEach(b => {
